@@ -1,0 +1,26 @@
+{
+  "deployment": {
+    "enabled": true,
+    "providerName": "telesign-byot",
+    "languages": ["javascript"],
+    "authentication": {
+      "mode": "apiKey",
+      "identityKeyVaultSecretName": "telesign-customer-id",
+      "keyVaultSecretName": "telesign-api-key"
+    },
+    "routes": {
+      "global": {
+        "smsEndpoint": "https://rest-ww-ci.c11.telesign.com/v1/messaging",
+        "voiceEndpoint": "https://rest-ww-ci.c11.telesign.com/v1/verify/call",
+        "timeoutMilliseconds": 1500,
+        "retryIntervalSeconds": 30
+      },
+      "eu": {
+        "smsEndpoint": "https://rest-ww-ci.c11.telesign.com/v1/messaging",
+        "voiceEndpoint": "https://rest-ww-ci.c11.telesign.com/v1/verify/call",
+        "timeoutMilliseconds": 1500,
+        "retryIntervalSeconds": 30
+      }
+    }
+  }
+}
