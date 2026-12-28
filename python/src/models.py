@@ -122,7 +122,6 @@ class DeliveryContext:
     phone_number: object
     message: object
     locale: object = None
-    extension: object = None
     risk_context: RiskContext | None = None
     otp: object = None
 
@@ -138,7 +137,6 @@ class DeliveryContext:
             phone_number=payload.get("phoneNumber"),
             message=payload.get("message"),
             locale=payload.get("locale") if isinstance(payload.get("locale"), str) else None,
-            extension=payload.get("extension"),
             risk_context=RiskContext.from_payload(risk_context),
             otp=payload.get("otp"),
         )

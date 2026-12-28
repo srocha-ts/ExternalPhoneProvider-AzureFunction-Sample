@@ -33,12 +33,11 @@ class RiskContext {
 }
 
 class DeliveryContext {
-    constructor({ nonce, phoneNumber, message, otp, extension, locale, riskContext }) {
+    constructor({ nonce, phoneNumber, message, otp, locale, riskContext }) {
         this.nonce = nonce;
         this.phoneNumber = phoneNumber;
         this.message = message;
         this.otp = otp;
-        this.extension = extension;
         this.locale = locale;
         this.riskContext = riskContext && typeof riskContext === 'object' && !Array.isArray(riskContext)
             ? RiskContext.fromPayload(riskContext) : riskContext;
@@ -62,11 +61,10 @@ class DeliveryContext {
 }
 
 class OtpDelivery {
-    constructor({ phoneNumber, message, otp, extension, channel, messageId, correlationId, locale, riskContext }) {
+    constructor({ phoneNumber, message, otp, channel, messageId, correlationId, locale, riskContext }) {
         this.phoneNumber = phoneNumber;
         this.message = message;
         this.otp = otp;
-        this.extension = extension;
         this.channel = channel;
         this.messageId = messageId;
         this.correlationId = correlationId;
